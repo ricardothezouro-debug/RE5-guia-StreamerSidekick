@@ -9,5 +9,5 @@
   "module": "platina_re5.module",
   "accent": "#9BC53D",
   "min_sidekick_version": "0.7.1",
-  "changelog": "Primeira versão do guia, com a rota dividida por capítulo e foto em cada coletável."
+  "changelog": "Primeira versão do guia, com a rota dividida por capítulo e foto ou mapa de cada emblema, tesouro e arma do caminho."
 }
