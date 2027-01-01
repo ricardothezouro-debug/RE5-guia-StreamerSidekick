@@ -8,6 +8,7 @@ from .rota_base import P, V, X, itens, parada
 from .rota_1 import PARADAS as _P1
 from .rota_2 import PARADAS as _P2
 from .srank_data import METAS
+from .trofeu_data import CAPITULOS
 
 F2 = "Entre as duas vezes: limpar o resto"
 F3 = "Segunda vez: Professional"
@@ -77,45 +78,14 @@ PARADAS = [
                ("Figuras", [*V("figura", *(f[0] for f in FIGURAS)), X("action-figures")]),
            ]),
 
-    parada("pro-antes", F3, "Antes do Professional",
-           "O que muda e o que levar.",
+    parada("professional", F3, "Professional: os 16 capítulos",
+           "Terminar os 16 capítulos no Professional. Podem ser em qualquer ordem.",
            avisos=[
-               ("pro", "Quase todo golpe deixa você em DYING ou mata na hora, e o parceiro morre em 2 ou 3 segundos. Você causa um pouco menos de dano."),
-               ("pro", "Não há munição fixa em mesa e armário, nem granada pelo mapa, e inimigo não solta erva. Os barris continuam com itens."),
-               ("pro", "Nas cenas de botão, o primeiro botão apertado vale e a ordem muda. Espere ver o botão na tela."),
+               ("dica", "Nenhum coletável novo aqui. Pode passar direto pelas ilhas de tesouro do 3-1 e fugir do Popokarimu do 4-1."),
+               ("atencao", "Granada e mina não aparecem no mapa. Se o Stockpile ainda não saiu, não gaste as que você guardou."),
+               ("facil", "Munição infinita em uma arma forte muda tudo. Os preços estão na aba Armas."),
            ],
-           trechos=[("Preparar", [
-               P("pro-infinito", "Se tiver, ligue Infinite Ammo em Special Settings, e confira de novo na tela de começar o capítulo."),
-               P("pro-armas", "Leve uma pistola com perfuração, uma escopeta forte e uma magnum ou rifle, todas no máximo. Dê à Sheva o Longbow ou um rifle com munição infinita."),
-               P("pro-cura", "Deixe a Sheva com First Aid Spray e fique perto dela. Caiu em DYING? Aperte círculo sem parar: ela vem mais rápido."),
-               P("pro-check", "Em cada checkpoint dá para sair, arrumar o inventário na loja e voltar. Use antes de cada trecho difícil."),
-           ])]),
-]
-
-# (capítulo, nome, o que muda no Professional)
-_PRO = [
-    ("1-1", "Civilian Checkpoint", "Não há granada no mapa. Na praça, saia da casa e lute de um canto. Quando o Executioner derrubar o portão, corra, suba a primeira escada à direita e segure lá de cima, olhando a passarela."),
-    ("1-2", "Public Assembly", "Enquanto a Sheva busca a chave, espere no beco atrás da escada, com as costas na parede. O Uroboros pode pedir duas queimas na fornalha."),
-    ("2-1", "Storage Facility", "No porto, depois do portão, suba a escada da direita e encoste na parede da esquerda até o helicóptero chegar. Chainsaw Majini: só de longe."),
-    ("2-2", "Train Station", "Os cães têm mais vida: não conte com o explosivo do chão. Na porta da manivela, gire, vire para trás e depois entre no nicho da esquerda. Não há mina no barraco do Popokarimu: traga as suas ou um Rocket Launcher."),
-    ("2-3", "Savanna", "O mais difícil da lista. Ndesu: mate os Majini dos lados antes de mirar nele, deixe a arma esfriar quando ele cambalear e não gaste o barril à toa. Exploda o barril quando ele levantar a pedra ou mostrar o parasita grande."),
-    ("3-1", "Marshlands", "Não precisa ir às ilhas de tesouro: pegue só as quatro placas. O Rocket Launcher do navio continua valendo a parada."),
-    ("3-2", "Execution Ground", "A moto-serra mata na hora. Mate os Chainsaw Majini de cima da plataforma, um por vez. Na defesa do Josh, cuide das janelas do norte."),
-    ("3-3", "Oil Field", "Irving: leve cura, a vida que conta é a sua. Um Rocket Launcher na boca dele encurta muito a luta."),
-    ("4-1", "Caves", "Não há Flash Grenade nos vasos. Aqui pode fugir do Popokarimu: o Soul Gem já está com você."),
-    ("4-2", "Worship Area", "O raio já matava na hora antes: nada muda nele. Giant Majini de longe, com rifle."),
-    ("5-1", "Underground Garden", "Passe andando pelos Licker que não ouviram você. U-8: leve três Hand Grenade suas ou um Rocket Launcher."),
-    ("5-2", "Experimental Facility", "Reaper mata em um agarrão. Uroboros Mkono: lute nas quinas e deixe o lança-chamas com a Sheva."),
-    ("5-3", "Uroboros Research Facility", "Com Wesker, basta aguentar: corra pelos corredores do andar de cima até ele ir embora. Jill continua não podendo morrer."),
-    ("6-1", "Ship Deck", "Gatling Gun Majini: fique atrás de algo sólido, atordoe com escopeta ou magnum e só então chegue perto para o golpe. Os de lança-foguetes, no fim, de longe."),
-    ("6-2", "Main Deck", "Na fuga, olhe o botão antes de apertar. Aheri: laser no núcleo grande, e Incendiary Grenade nos pedaços que se soltam, se tiver."),
-    ("6-3", "Bridge Deck", "Nas lutas do Wesker, um golpe já derruba: no hangar, distância e luz apagada, e só um foguete: a munição extra da plataforma não existe aqui. No vulcão, espere cada botão aparecer."),
-]
-PARADAS += [
-    parada(f"pro-{c.replace('-', '')}", F3, f"{c} {nome}", "Terminar o capítulo no Professional. Nenhum coletável novo.",
-           capitulo=c, avisos=[("pro", dica)],
-           trechos=[("Professional", [("pro", c)] + ([X("war-hero")] if c == "6-3" else []))])
-    for c, nome, dica in _PRO
+           trechos=[("Terminado no Professional", [*V("pro", *CAPITULOS), X("war-hero")])]),
 ]
 PARADAS.append(
     parada("platina", F4, "A platina", "Com os outros 50 na conta, ela aparece sozinha.",

@@ -8,8 +8,8 @@ GAME_SUBTITLE = "PS4, capítulo por capítulo: emblemas, tesouros e armas na ord
 ACCENT = "#9BC53D"
 
 INTRO = (
-    "Versão de PS4. A rota segue o jogo capítulo por capítulo. Em cada um, os passos e os coletáveis "
-    "vêm misturados na ordem em que você passa por eles. Marcou em uma aba, marca nas outras."
+    "Versão de PS4. A rota segue o jogo capítulo por capítulo. Em cada um estão os troféus que valem a pena "
+    "ali, os emblemas, os tesouros e as armas, na ordem em que você passa por eles. Marcou em uma aba, marca nas outras."
 )
 HERO = ["2 vezes o jogo: Veteran e Professional", "51 troféus", "30 emblemas", "50 tesouros", "27 armas",
         "Nenhum troféu perdível de vez"]

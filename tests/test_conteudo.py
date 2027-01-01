@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -41,7 +42,7 @@ def test_trofeus_por_tier():
 
 def test_os_16_capitulos_em_ordem_nas_duas_vezes():
     assert [p["capitulo"] for p in PRIMEIRA_VEZ] == CAPITULOS
-    assert [p["capitulo"] for p in rota.PARADAS if p["id"].startswith("pro-") and p["capitulo"]] == CAPITULOS
+    assert [i for t, i in rota_base.itens(rota.POR_ID["professional"]) if t == "pro"] == CAPITULOS
     for p in PRIMEIRA_VEZ:
         assert p["titulo"].startswith(p["capitulo"]) and f"cap-{p['capitulo']}" in [i for _t, i in rota_base.itens(p)]
 
@@ -91,13 +92,25 @@ def test_ordem_que_ja_esteve_errada():
     """Cada linha saiu de uma conferência contra as fontes. Não inverter sem fonte nova."""
     onde = _posicao()
     for antes, depois in (
-            ("passo:c3-2.contagem", "emblema:e17"), ("emblema:e17", "passo:c3-2.barco"),
-            ("emblema:e22", "passo:c4-2.espelho-3"), ("passo:c4-2.espelho-3", "tesouro:beetle-gold"),
-            ("tesouro:beetle-gold", "passo:c4-2.espelho-4"), ("arma:vz61", "passo:c1-1.executioner"),
-            ("passo:c2-2.carrinho", "arma:proximity-bomb"), ("passo:c2-2.torreta", "arma:dragunov"),
-            ("passo:c6-1.passarela", "passo:c6-1.gaiola"), ("passo:c6-3.pedra", "passo:c6-3.descer"),
-            ("tesouro:heart-of-africa", "passo:c5-3.jill"), ("tesouro:soul-gem", "trofeu:cap-4-1")):
+            ("emblema:e22", "tesouro:beetle-gold"), ("arma:vz61", "tesouro:gold-ring"),
+            ("tesouro:diamond-square", "arma:proximity-bomb"), ("arma:proximity-bomb", "trofeu:cap-2-2"),
+            ("passo:c6-1.passarela", "emblema:e29"), ("passo:c6-3.pedra", "passo:c6-3.descer"),
+            ("passo:c6-3.descer", "tesouro:diamond-marquise"), ("trofeu:bad-blood", "tesouro:heart-of-africa"),
+            ("tesouro:heart-of-africa", "trofeu:masters-of-removing"), ("tesouro:soul-gem", "trofeu:cap-4-1")):
         assert onde[antes] < onde[depois], (antes, depois)
+
+
+def test_capitulo_sem_passo_a_passo():
+    """Pedido de quem usa: nada de como avançar. Passo no capítulo, só o que faz um coletável sair."""
+    passos = {f"{p['id']}.{i}" for p in PRIMEIRA_VEZ for t, i in rota_base.itens(p) if t == "passo"}
+    assert passos == {"c2-1.fujao", "c2-1.bau-final", "c6-1.passarela", "c6-3.pedra", "c6-3.descer"}
+    assert all(lista for p in rota.PARADAS for _nome, lista in p["trechos"]), "trecho vazio"
+
+
+# Marcações da 1.0.0 que não podem mudar de nome: quem já instalou perderia o progresso.
+def test_marcacoes_da_1_0_0():
+    chaves = "\n".join(sorted(c for c in progress.todas() if not c.startswith("passo:")))
+    assert hashlib.sha256(chaves.encode()).hexdigest() == "1abef24217e3dae267fa385b8c625acef2e4f9be9d4f11af9c50dc4f80892942"
 
 
 def test_contas():
@@ -109,7 +122,7 @@ def test_contas():
 
 @pytest.mark.parametrize("parada,trecho", [
     ("c1-1", "horda INTEIRA"), ("c1-1", "VZ61"), ("c3-1", "portão das quatro placas"), ("c3-2", "2 minutos"),
-    ("c4-1", "Soul Gem"), ("c5-3", "Heart of Africa"), ("c5-3", "Emerald (Brilliant)"), ("c6-1", "ANTES de entrar na gaiola"),
+    ("c4-1", "Soul Gem"), ("c4-1", "TRÊS baús"), ("c4-2", "DUAS salas"), ("c5-3", "Heart of Africa"), ("c5-3", "Emerald (Brilliant)"), ("c6-1", "ANTES de entrar na gaiola"),
     ("c6-3", "ANTES de cruzar a ponte")])
 def test_perdivel_critico_tem_aviso(parada, trecho):
     avisos = [texto for tipo, texto in rota.POR_ID[parada]["avisos"] if tipo == "perdivel"]

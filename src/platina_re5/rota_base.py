@@ -1,14 +1,14 @@
 """Forma de uma parada da rota.
 
 Uma parada é dividida em trechos, com o nome da área. Cada trecho é uma lista
-em ordem de caminho, que mistura passo e coletável. O texto e a foto do
-coletável moram na lista própria, e a caixa marcada é a mesma nas outras abas.
+em ordem de caminho. A rota não ensina a passar de fase: passo só existe quando
+é o que faz um coletável ou troféu sair. O texto e a foto do coletável moram na lista própria, e a caixa marcada é a mesma nas outras abas.
 """
 
 from __future__ import annotations
 
 # "perdivel" fica sempre à vista, mesmo com a parada fechada.
-TIPOS_DE_AVISO = ("perdivel", "atencao", "pro", "dica", "facil")
+TIPOS_DE_AVISO = ("perdivel", "atencao", "dica", "facil")
 
 
 def P(id: str, texto: str) -> tuple:
@@ -42,12 +42,11 @@ def V(tipo: str, *ids: str) -> list[tuple]:
 
 
 def parada(id: str, fase: str, titulo: str, objetivo: str, *, trechos=(), avisos=(),
-           chefes=(), ouro=(), capitulo: str = "") -> dict:
+           ouro=(), capitulo: str = "") -> dict:
     return {
         "id": id, "fase": fase, "titulo": titulo, "objetivo": objetivo, "capitulo": capitulo,
         "trechos": [(nome, list(itens)) for nome, itens in trechos],
         "avisos": list(avisos),   # (tipo, texto)
-        "chefes": list(chefes),   # (nome, como vencer)
         "ouro": list(ouro),       # (nome, onde, número da foto)
     }
 

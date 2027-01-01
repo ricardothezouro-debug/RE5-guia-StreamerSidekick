@@ -6,7 +6,7 @@ from .rota_1 import F1
 from .rota_base import A, E, O, P, T, V, X, parada
 
 PARADAS = [
-    parada("c4-1", F1, "4-1 Caves", "3 emblemas, 8 tesouros, Grenade Launcher, o ovo podre e um chefe que dá para pular, mas não pule.",
+    parada("c4-1", F1, "4-1 Caves", "3 emblemas, 8 tesouros, Grenade Launcher, o ovo podre e um chefe que dá para pular, mas que solta tesouro.",
            capitulo="4-1",
            avisos=[
                ("perdivel", "O jogo deixa você fugir do Popokarimu no fim do labirinto. Mate: ele solta o Soul Gem, que não aparece em outro lugar."),
@@ -15,42 +15,28 @@ PARADAS = [
            ],
            trechos=[
                ("Caves", [
-                   P("vasos", "Quebre os vasos do começo para achar Flash Grenade. Logo depois vêm as aranhas (Bui Kichwa)."),
                    X("go-into-the-light"),
                    O("rotten"),
                    X("egg-hunt"),
                    T("topaz-trilliant"),
-                   P("escada", "Volte e suba a escada para a passagem de cima."),
                    E(19),
-                   P("tochas", "Passe pelas tochas até a porta de pedra."),
                ]),
                ("Ancient Village, parte alta", [
-                   P("varanda", "Da varanda, procure o cristal grande ao longe. O emblema da sala das bolas de fogo já aparece daqui."),
                    T("topaz-square"),
-                   P("tumbas", "Abra as tumbas com a Sheva. A última faz o chão cair: é assim mesmo."),
                ]),
                ("Ancient Village, parte baixa", [
                    T("emerald-trilliant"), T("sapphire-trilliant"), T("ruby-trilliant"),
-                   P("bolas-de-fogo", "Siga pelo norte até a sala do pedestal que gira. Se o emblema ainda está na parede do fundo, acerte antes de pular."),
                    E(20),
-                   P("fogo", "Mate todos antes. Gire o pedestal do centro: a porta do fundo abre e as bolas de fogo começam a rolar. Encostou, morreu. Corra desviando e mergulhe por baixo da porta antes de ela fechar. Os itens da sala dá para pegar depois, voltando."),
-                   P("pedras", "As pedras rolando pedem botão na hora. Corra para a câmera."),
                ]),
                ("Labyrinth", [
                    E(21),
                    A("grenade-launcher"),
-                   P("azul", "Puxe as duas cordas da estátua azul."),
                    T("idol-gold"),
-                   P("verde-laranja", "Depois a verde e a laranja. Depois a roxa, que tem uma corda em cada andar: um de vocês em cima, o outro embaixo."),
-                   P("vermelha", "Por último a vermelha."),
                    T("ruby-oval"),
-                   P("popokarimu", "Popokarimu. Mine a cauda por dentro, como no 2-2. Não saia pela porta antes de ele cair."),
                    T("soul-gem"),
                    X("cap-4-1"),
                ]),
            ],
-           chefes=[("Popokarimu", "Igual ao do 2-2: ponto fraco dentro da cauda. Mina no chão derruba. Aqui o espaço é pequeno, então separe você e a Sheva."),
-                   ("Ordem das estátuas", "Azul, verde, laranja, roxa e vermelha.")],
            ouro=[("Sapphire (Pear)", "No teto do nicho do baú do Topaz (Trilliant). Vire para trás antes de descer.", 106),
                  ("Emerald (Pear)", "Na primeira tocha, logo depois da ponte.", 108),
                  ("Sapphire (Square)", "Na segunda tocha.", 109),
@@ -70,29 +56,20 @@ PARADAS = [
                  ("Sapphire (Pear)", "Embaixo da estátua roxa de cima.", 134),
                  ("Ruby (Pear)", "Embaixo da estátua roxa de baixo.", 135)]),
 
-    parada("c4-2", F1, "4-2 Worship Area", "1 emblema e 2 tesouros, entre raios de sol e espelhos.",
+    parada("c4-2", F1, "4-2 Worship Area", "1 emblema e 2 tesouros.",
            capitulo="4-2",
            avisos=[
                ("perdivel", "O emblema fica na terceira sala dos espelhos. Pegue ao chegar, antes de mexer em qualquer espelho: salinha do lado oposto ao elevador, em cima da porta, do lado de dentro."),
-               ("atencao", "O raio de luz mata na hora, em qualquer dificuldade. Ande só quando ele acabar de passar, de um recuo para o outro. Nos espelhos, veja onde a Sheva está antes de girar."),
-               ("perdivel", "Com os três espelhos para a direita abrem DUAS salas, com o Beetle (Gold) e o Idol (Gold). Entre nas duas antes de girar de novo."),
+               ("perdivel", "Na terceira sala, com os três espelhos dos cantos para a direita abrem DUAS salas, com o Beetle (Gold) e o Idol (Gold). Entre nas duas antes de girar de novo."),
+               ("atencao", "Não abra o baú do meio da terceira sala: é armadilha de aranhas."),
            ],
            trechos=[
                ("Worship Area", [
-                   P("mar", "Siga para a esquerda e pegue o Sea Emblem, um dos três de pedra. Não são os da BSAA."),
-                   P("ceu", "Passe o raio do lado direito e use o Assist Jump para a Sheva pegar o Sky Emblem. Vem um Giant Majini."),
-                   P("terra", "Com o terceiro, o Earth Emblem, volte e encaixe todos na porta."),
-                   P("escadaria", "Suba a escadaria e pare antes da porta do topo."),
                    T("diamond-trilliant"),
                ]),
                ("Pyramid", [
-                   P("espelho-1", "Primeira sala: gire o espelho perto do elevador para a esquerda."),
-                   P("espelho-2", "Segunda sala: derrube os dois pilares de pedra, do mais longe que o botão deixar, porque o raio passa ali. Depois o espelho do canto oposto ao elevador para a esquerda, e o mais perto do centro para a direita."),
-                   P("chegada-3", "Terceira sala: não abra o baú do meio, é armadilha de aranhas. Atravesse até a salinha do outro lado."),
                    E(22),
-                   P("espelho-3", "Agora gire os três espelhos dos cantos para a direita. Abrem as duas salas de tesouro."),
                    T("beetle-gold"),
-                   P("espelho-4", "Para sair são três giros: o espelho de canto onde o raio bate primeiro para a esquerda, o do meio para a esquerda e o MESMO de canto de volta para a direita. O raio chega ao elevador: contorne e ande devagar."),
                    X("cap-4-2"),
                ]),
            ],
@@ -113,26 +90,18 @@ PARADAS = [
            capitulo="5-1",
            avisos=[
                ("perdivel", "O emblema fica na primeira caverna, embaixo da ponte pequena. Pegue antes de entrar no túnel do norte."),
-               ("atencao", "Licker β é cego e ouve bem. Na sala das celas quebradas, ande sem correr e sem atirar se não quiser luta."),
            ],
            trechos=[
                ("Underground Garden", [
                    E(23),
                ]),
                ("Progenitor Virus House", [
-                   P("licker", "Nas salas de contenção aparecem os primeiros Licker β. São só dois: o melhor lugar para o troféu."),
                    X("heart-stopper"),
                    T("lion-heart"),
-                   P("monitor", "Entre na Monitor Room."),
                    A("ak-74"),
-                   P("elevador", "Chame o elevador e segure os Licker com a porta às costas. Guarde três Hand Grenade para o chefe."),
-               ]),
-               ("U-8", [
-                   P("u8", "Vença o U-8 na plataforma."),
                    X("cap-5-1"),
                ]),
            ],
-           chefes=[("U-8", "Atire nas partes vermelhas das patas da frente, com a coluna do meio entre vocês. Quando ele cair, chegue na boca e escolha jogar a granada. Três granadas na boca matam. Depois da segunda ele gruda na parede e solta insetos: mate, eles dão munição e granada.")],
            ouro=[("Ruby (Square)", "Logo no começo: suba a escada, vire para trás e olhe a fenda no alto.", 155),
                  ("Jewel Beetle", "Nas pedras perto do cano que vaza.", 157),
                  ("Emerald (Pear)", "No alto da pedra, perto da luz do dia, antes de sair da caverna.", 158),
@@ -146,25 +115,14 @@ PARADAS = [
                ("perdivel", "Dead Bride's Necklace vem dos corpos da esteira. Não atravesse correndo: fique no meio até achar um com o colar. Se não vier nenhum, o 6-1 tem três que caem com certeza."),
            ],
            trechos=[
-               ("Passagem dos Licker", [
-                   P("corredores", "Limpe ou passe pelos corredores. Escopeta ou Grenade Launcher de perto."),
-               ]),
                ("Missile Area", [
-                   P("esteiras", "Nas esteiras, atire nos barris antes que cheguem. Desça a escada à esquerda no fim."),
                    E(24),
                    A("sig-556"),
-                   P("gerador", "Ligue o gerador na plataforma do meio."),
-                   P("reaper", "Reaper perto da escada: se ele agarrar, é morte na hora. Atire nos pontos claros do peito e dos braços, de longe, e recue."),
                    T("power-stone"),
-                   P("esteira-corpos", "Na esteira dos corpos, olhe cada mão. Alguns acordam."),
                    T("dead-brides-necklace"),
-               ]),
-               ("Uroboros Mkono", [
-                   P("mkono", "Vença o Uroboros no laboratório."),
                    X("cap-5-2"),
                ]),
            ],
-           chefes=[("Uroboros Mkono", "Fogo expõe os núcleos laranja. Use Incendiary Grenade ou o lança-chamas da parede, e dê o lança-chamas para a Sheva. Quebre os três núcleos com escopeta ou metralhadora. Não fique em linha reta com ele: os braços esticam. Lute nas quinas.")],
            ouro=[("Lion Heart", "Dos Licker dos corredores do começo. Dá para tirar uns três.", 165)]),
 
     parada("c5-3", F1, "5-3 Uroboros Research Facility", "O maior de todos: 3 emblemas, 10 tesouros, PSG-1, L. Hawk e dois troféus de chefe.",
@@ -183,43 +141,28 @@ PARADAS = [
                    T("sapphire-marquise"),
                ]),
                ("Missile Area 2F", [
-                   P("casulos", "Passarela dos casulos: saem Reaper. Mate de longe."),
                    A("psg-1"),
-                   P("alavanca", "Puxe a alavanca da Power Room e mate o Big Man que aparece."),
                    T("royal-necklace"),
                ]),
                ("Elevador redondo", [
-                   P("antes-de-ligar", "Ainda não ligue. Olhe para cima, lado leste."),
                    E(26),
-                   P("ligar", "Ligue. Quando a plataforma frear, mate quem está nas alavancas das laterais."),
                ]),
                ("Monarch Room Entrance: as obras", [
                    T("ruby-brilliant"),
-                   P("energia", "Dê a volta na cabana da direita e puxe a alavanca de trás: ela liga a energia do elevador."),
-                   P("elevador-obra", "Chegue ao elevador da obra com ele em cima e vá para trás da torre."),
                    E(27),
-                   P("licker-obra", "Suba. Vem uma leva de Licker na passarela: escopeta ou Grenade Launcher."),
-                   P("conteiner", "Empurre o contêiner da passarela de cima para abrir a cabine. No armário da direita tem munição de magnum."),
                    T("chalice-gold"),
                    T("topaz-brilliant"),
                ]),
                ("Monarch Room: Wesker e Jill", [
-                   P("vaso-1", "A luta começa. Escada da direita, até o fim da varanda. Quebre os vasos grandes."),
                    T("emerald-brilliant"),
-                   P("vaso-2", "Desça e examine a porta do térreo, à direita. Uma cena com o Wesker abre o caminho. Suba até a primeira câmara dos caixões e quebre o vaso pequeno."),
                    T("sapphire-oval"),
-                   P("caixao", "Siga até a segunda câmara. Chame a Sheva e abram o caixão do lado leste. Os três itens estão juntos."),
                    T("sapphire-brilliant"), T("emerald-oval"), A("l-hawk"),
-                   P("wesker", "Encoste atrás de uma quina e espere o Wesker perder você. Quando ele estiver de costas, atire com a magnum. Com Rocket Launcher: ele segura o foguete, atire no foguete."),
                    X("bad-blood"),
                    T("heart-of-africa"),
-                   P("jill", "Jill: chame com círculo para ela parar, chegue por trás e segure. Com ela presa pela Sheva e EM PÉ, atire no aparelho e depois arranque."),
                    X("masters-of-removing"),
                    X("cap-5-3"),
                ]),
            ],
-           chefes=[("Wesker e Jill", "Você não precisa vencer, só aguentar 7 minutos. Mas o troféu Bad Blood e o Heart of Africa pedem dano antes disso. De frente ele desvia de tudo. Agachado antes da corrida, ele leva tiro. Quando cambalear, corra e aperte os golpes que aparecem."),
-                   ("Jill", "O aparelho aguenta o mesmo tanto de tiros com qualquer arma, então pistola resolve. Flash Grenade para ela no lugar. Arranque só com ela em pé: no chão o troféu não sai.")],
            ouro=[("Power Stone", "Dos Reaper da passarela dos casulos.", 172),
                  ("Jewel Bangle", "Do Big Man que vem depois da alavanca.", 174),
                  ("Lion Heart", "Dos Licker da passarela das obras.", 180)]),
@@ -234,32 +177,20 @@ PARADAS = [
            ],
            trechos=[
                ("Observation Platform", [
-                   P("torre", "Suba as escadas até o alto da primeira torre, com o rifle na mão."),
                    E(28),
                    P("passarela", "Mire na passarela do guindaste e mate o Majini de lá. Se quiser os extras, mate também os que estão em cima do braço do guindaste."),
                ]),
                ("Side Deck", [
-                   P("flash", "Pegue a Flash Grenade no canto, no fim do trecho sul."),
                    X("the-works"),
                ]),
                ("Cargo Area", [
-                   P("gaiola", "Na Cargo Area C a gaiola desce e vem a emboscada. Lute encostado na grade."),
-                   P("cartao-guindaste", "O Majini de escudo vira Duvalia e solta o cartão do guindaste. Flash Grenade resolve na hora."),
-                   P("lampada", "Atire na lâmpada verde ao lado do contêiner para subir o elevador de carga."),
                    E(29),
-                   P("passarela-sobe", "Passe por baixo do elevador de carga, use o cartão na porta e suba até a passarela."),
                    T("topaz-oval"),
-                   P("conves", "Puxe a alavanca do alto para soltar a Sheva. Junte-se a ela e siga pelos contêineres até o porão do navio."),
                ]),
                ("Ship Hold", [
-                   P("escada-b", "Desça a Stairwell B até o último andar."),
                    A("jail-breaker"),
-                   P("excella", "Depois da cena da Excella, procure o armário de vidro no laboratório."),
                    E(30),
                    X("badge-of-honor"),
-                   P("cartao-a", "No porão grande, limpe de cima e desça. Na frente vem o Gatling Gun Majini: atordoe de trás da parede com escopeta ou granada e chegue perto. Ele solta o Tanker Keycard A."),
-                   P("cartao-b", "O Tanker Keycard B está no cofre da passarela, depois do lugar de onde ele veio. Com os dois, abra a porta com a Sheva."),
-                   P("porao", "Depois dessa porta, três Majini com lança-foguetes, um por andar. Mate de longe. Cada um solta um Dead Bride's Necklace: aqui é certo, caso a esteira do 5-2 não tenha dado."),
                    X("cap-6-1"),
                ]),
            ],
@@ -271,20 +202,13 @@ PARADAS = [
                  ("Barras de ouro", "No cofre atrás do elevador de carga, na outra área.", 204),
                  ("3 Dead Bride's Necklace", "Dos três Majini de lança-foguetes do fim.", 207)]),
 
-    parada("c6-2", F1, "6-2 Main Deck", "Sem coletável novo. Corrida, tiroteio e o Uroboros Aheri.",
+    parada("c6-2", F1, "6-2 Main Deck", "Sem coletável novo. Só dois Chalice (Gold) repetidos, pelo ouro.",
            capitulo="6-2",
            trechos=[
-               ("Bridge", [
-                   P("fuga", "Na fuga do começo, aperte os botões que aparecem. São uns seis."),
-                   P("duvalia", "O Duvalia guarda o cartão da ponte. Espere ele abrir e atire dentro, ou use granada."),
-                   P("subir", "Suba até o topo do navio."),
-               ]),
-               ("Uroboros Aheri", [
-                   P("aheri", "Vença o Aheri."),
+               ("Fim do capítulo", [
                    X("cap-6-2"),
                ]),
            ],
-           chefes=[("Uroboros Aheri", "Quebre os núcleos das pontas dos tentáculos. Aí aparece o núcleo grande. Suba a escada e use o L.T.D., o laser ao lado dela: segure a mira no núcleo até disparar. Ele demora para recarregar, então alterne com outra arma. Trocar de arma larga o laser no chão.")],
            ouro=[("Chalice (Gold)", "Records Room, sala à direita depois da fuga, no armário.", 210),
                  ("Chalice (Gold)", "Meeting Room, no andar de cima, no armário do meio.", 211)]),
 
@@ -296,25 +220,14 @@ PARADAS = [
                ("atencao", "Está com um tesouro faltando? O troféu aparece com o último, ou ao sair para o Item Management. Não desligue o jogo na hora."),
            ],
            trechos=[
-               ("Engine Room", [
-                   P("maquinas", "Atravesse a casa de máquinas. Puxem as duas alavancas juntos. Saem dois Reaper dos casulos: esteja com a arma na mão."),
-                   P("cartoes", "Dois Gatling Gun Majini guardam os cartões do hangar."),
-               ]),
-               ("Hangar", [
-                   P("luzes", "Apague as três luzes do hangar pelas alavancas."),
-                   P("foguete", "Pegue a RPG do armário, fuja da vista do Wesker e atire pelas costas. Ele segura o foguete: atire nele. Depois segure e aplique a injeção."),
-               ]),
                ("Volcano", [
                    P("pedra", "Assim que a luta começar, vire para o lado contrário do Wesker e corra, mas PARE antes da ponte. Atire na base da pedra grande à frente até ela cair."),
                    P("descer", "Agora cruze. A ponte desaba e você cai no nível de baixo. Vire à esquerda e pule pela pedra que caiu."),
                    T("diamond-marquise"),
                    X("museum"),
-                   P("wesker-fim", "Volte para a luta e vença o Wesker."),
                    *V("trofeu", "cap-6-3", "recruit", "soldier", "veteran"),
                ]),
            ],
-           chefes=[("Wesker no hangar", "No escuro ele perde você fácil. Foguete pelas costas, tiro no foguete, segurar e injetar. Tem mais munição de RPG na plataforma de cima."),
-                   ("Wesker no vulcão", "Com o rifle, proteja a Sheva atirando nele de longe. Empurre a pedra quando ela pedir. No fim, atire no núcleo das costas e depois no do peito. Aperte os botões na hora, sem apertar vários.")],
            ouro=[("2 Dead Bride's Necklace", "Dos dois Majini de lança-foguetes antes das alavancas.", 212),
                  ("2 Power Stone", "Dos dois Reaper que saem quando vocês puxam as alavancas.", 214)]),
 ]

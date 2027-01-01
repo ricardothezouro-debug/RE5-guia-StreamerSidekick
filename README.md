@@ -4,7 +4,7 @@ Guia de platina em português para o [Streamer Sidekick](https://github.com/rica
 
 ## O que tem
 
-- **Rota:** 40 paradas. Os 16 capítulos no Veteran, com passos, emblemas, tesouros e armas misturados na ordem em que você passa por eles. Depois armas, rank S, figuras e roupas. Por fim, os 16 capítulos no Professional.
+- **Rota:** 24 paradas. Os 16 capítulos no Veteran, cada um com os troféus que valem a pena ali, emblemas, tesouros e armas, na ordem em que você passa por eles. Depois armas, rank S, figuras e roupas. Por fim, os 16 capítulos no Professional. Não há passo a passo de como avançar na fase.
 - **Fotos:** os 30 emblemas, 49 dos 50 tesouros e 14 armas têm foto. O Sapphire (Trilliant), a M92F, as granadas e a mina têm mapa com o lugar marcado. O que só existe na loja não tem imagem.
 - **Só pelo ouro:** os tesouros repetidos ficam no fim de cada capítulo, com foto e sem caixa, porque o troféu pede um de cada.
 - **Emblemas, Tesouros, Armas, Figuras e roupas, Rank S:** as mesmas caixas da rota em listas. Marcar em um lugar marca no outro.

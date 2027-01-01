@@ -13,7 +13,7 @@ ARMAS = [
     ("p8", "H&K P8", PISTOLA, "Só na loja, depois do 3-1.", 4000, 84000, ""),
     ("p226", "SIG P226", PISTOLA, "Só na loja, depois do 5-1.", 4000, 81000, ""),
     ("m93r", "M93R", PISTOLA, "Só na loja, depois de melhorar a M92F até o fim.", 30000, 86000, ""),
-    ("ithaca", "Ithaca M37", DOZE, "1-2, Old Building: na parede da casa da porta trancada.", 2000, 70000, "Hydra na loja"),
+    ("ithaca", "Ithaca M37", DOZE, "1-2, Old Building: na parede da casa da porta trancada. A chave é a que a Sheva busca no Assist Jump.", 2000, 70000, "Hydra na loja"),
     ("m3", "M3", DOZE, "3-3, passarela sul do segundo portão: maleta no banco, do lado da cabine.", 4000, 49000, ""),
     ("jail-breaker", "Jail Breaker", DOZE, "6-1, Stairwell B: maleta no último andar da escada, lá embaixo.", 4000, 85000, ""),
     ("hydra", "Hydra", DOZE, "Só na loja, depois de melhorar a Ithaca M37 até o fim.", 30000, 94000, ""),
@@ -21,8 +21,8 @@ ARMAS = [
     ("mp5", "H&K MP5", METRALHADORA, "2-1, primeiro armazém: maleta em cima do pneu.", 2000, 73000, ""),
     ("ak-74", "AK-74", METRALHADORA, "5-1, Monitor Room: maleta no canto sudeste.", 4000, 67000, ""),
     ("sig-556", "SIG 556", METRALHADORA, "5-2, South Steps: maleta no banco, perto do emblema da caçamba.", 4000, 71000, ""),
-    ("s75", "S75", RIFLE, "2-1, East Warehouse do porto: maleta no meio da sala.", 2000, 92000, "Longbow na loja, com o jogo terminado"),
-    ("dragunov", "Dragunov SVD", RIFLE, "2-2, Office Cabin: armário do canto sudoeste do 2F.", 4000, 62000, ""),
+    ("s75", "S75", RIFLE, "2-1, East Warehouse do porto, o galpão de portão vermelho: maleta no meio da sala.", 2000, 92000, "Longbow na loja, com o jogo terminado"),
+    ("dragunov", "Dragunov SVD", RIFLE, "2-2, Office Cabin: armário do canto sudoeste do 2F. Antes de abrir, mate da janela quem está na metralhadora: ali ele acerta você.", 4000, 62000, ""),
     ("psg-1", "H&K PSG-1", RIFLE, "5-3, Power Room: maleta do canto sudoeste.", 4000, 64000, ""),
     ("m29", "S&W M29", MAGNUM, "3-1, centro da vila: no chão, do lado do corpo, embaixo da plataforma. Pegar dispara a emboscada.", 4000, 78000, "S&W M500 na loja"),
     ("l-hawk", "L. Hawk", MAGNUM, "5-3, segunda câmara dos caixões, durante a luta com Wesker. Precisa da Sheva para abrir.", 5000, 71000, ""),
@@ -35,7 +35,7 @@ ARMAS = [
     ("hand-grenade", "Hand Grenade", GRANADA, "1-1, Public Assembly: três no chão do 3F da casa, uma no Storehouse 2 e uma na estante do Slaughterhouse. Não existem no Professional.", 0, 0, ""),
     ("incendiary-grenade", "Incendiary Grenade", GRANADA, "1-1, Public Assembly: no armário do Storehouse 2, do lado da Hand Grenade. Não existe no Professional.", 0, 0, ""),
     ("flash-grenade", "Flash Grenade", GRANADA, "2-2, sala grande da mina: no meio das caveiras do túnel pequeno do lado oeste, 1F. Não existe no Professional.", 0, 0, ""),
-    ("proximity-bomb", "Proximity Bomb", GRANADA, "2-2, área do Popokarimu: duas no chão do barraco de metal do lado oeste. Não existem no Professional.", 0, 0, ""),
+    ("proximity-bomb", "Proximity Bomb", GRANADA, "2-2, área do Popokarimu: duas no chão do barraco de metal do lado oeste. Pegue durante a luta, antes de matar ele, e guarde uma. Não existem no Professional.", 0, 0, ""),
 ]
 MELHORAM = [a[0] for a in ARMAS if a[5]]
 CUSTO_TOTAL = sum(a[5] for a in ARMAS)

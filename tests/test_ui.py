@@ -119,9 +119,14 @@ def test_foto_que_falha_avisa(pagina):
     assert foto.estado == "falhou" and "não carregou" in foto.text()
 
 
-def test_spoilers_ficam_lembrados(pagina):
-    pagina.botao_spoiler.click()
-    assert storage.load_ui()["spoilers"] is True
+def test_progresso_da_1_0_0_continua(pagina):
+    """Passo que saiu do guia não conta, e o resto das marcações fica como estava."""
+    storage.save_progress({"emblema:e1", "pro:1-1", "passo:c1-1.acougue"})
+    nova = page.GuidePage()
+    assert nova._quantos(progress.todas()) == 2
+    nova._trocar_tudo(nova._feitos | {"emblema:e2"})
+    assert {"emblema:e1", "emblema:e2", "pro:1-1"} <= storage.load_progress()
+    nova.encerrar()
 
 
 def test_filtro_de_trofeu(pagina):

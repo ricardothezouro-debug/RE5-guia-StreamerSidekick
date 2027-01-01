@@ -38,8 +38,8 @@ def help_text() -> str:
 
     return (
         "Guia de platina de RESIDENT EVIL 5, versão de PS4, em português.\n\n"
-        "A rota segue o jogo capítulo por capítulo. Abra o capítulo que vai jogar: passos, emblemas, "
-        "tesouros e armas aparecem na ordem do caminho, com foto.\n\n"
+        "A rota segue o jogo capítulo por capítulo. Abra o capítulo que vai jogar: emblemas, tesouros, "
+        "armas e os troféus que valem a pena ali aparecem na ordem do caminho, com foto.\n\n"
         "Nenhum troféu se perde de vez, porque todo capítulo pode ser repetido. O que se perde naquela "
         "visita aparece com a marca PERDÍVEL, mesmo com o capítulo fechado.\n\n"
         "São duas vezes o jogo: Veteran e Professional. A aba Mais fácil mostra outro caminho.\n\n"

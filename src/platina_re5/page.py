@@ -39,7 +39,7 @@ SELO = {"emblema": ("EMBLEMA", "success"), "tesouro": ("TESOURO", "warning"), "a
         "figura": ("FIGURA", "ink-muted"), "roupa": ("ROUPA", "ink-muted"), "srank": ("RANK S", "success"),
         "pro": ("PROFESSIONAL", "primary")}
 AVISO = {"perdivel": ("PERDÍVEL NESTA VISITA", "warning"), "atencao": ("ATENÇÃO", "danger"),
-         "pro": ("NO PROFESSIONAL", "primary"), "dica": ("DICA", "ink-muted"),
+         "dica": ("DICA", "ink-muted"),
          "facil": ("MAIS FÁCIL", "success")}
 MAX_RESULTADOS = 40
 
@@ -118,10 +118,8 @@ class GuidePage(QWidget):
         self._caixas: dict[str, list[CaixaMarcar]] = {}
         self._contas: list[tuple[QLabel, list[str]]] = []
         self._paradas: dict[str, Parada] = {}
-        self._dobras_spoiler: list[Dobra] = []
         self._linhas_trofeu: list[tuple[QWidget, str, str, str]] = []
         self._montadas: set[int] = set()
-        self._spoilers = bool(self._ui.get("spoilers", False))
         self.fotos = ImageLoader(self)
 
         fora = QVBoxLayout(self)
@@ -168,10 +166,6 @@ class GuidePage(QWidget):
         coluna.addWidget(rotulo("  ·  ".join(guide_data.HERO), "Muted"))
         linha = QHBoxLayout()
         linha.setSpacing(8)
-        self.botao_spoiler = QPushButton()
-        self.botao_spoiler.setObjectName("GhostButton")
-        self.botao_spoiler.clicked.connect(self._virar_spoilers)
-        linha.addWidget(self.botao_spoiler)
         for texto, nome, acao in (("Exportar progresso", "GhostButton", self._exportar),
                                   ("Importar progresso", "GhostButton", self._importar),
                                   ("Apagar marcações", "DangerButton", self._apagar)):
@@ -181,7 +175,6 @@ class GuidePage(QWidget):
             linha.addWidget(botao)
         linha.addStretch(1)
         coluna.addLayout(linha)
-        self._texto_spoiler()
 
         self._progresso = QWidget()
         linha = QHBoxLayout(self._progresso)
@@ -244,25 +237,6 @@ class GuidePage(QWidget):
         rolagem.setWidget(miolo)
         self.pilha.widget(indice).layout().addWidget(rolagem)
         self._atualizar()
-
-    # --------------------------------------------------------------- spoilers
-    def _texto_spoiler(self) -> None:
-        self.botao_spoiler.setText("Esconder spoilers" if self._spoilers else "Mostrar spoilers")
-
-    def _virar_spoilers(self) -> None:
-        self._spoilers = not self._spoilers
-        self._texto_spoiler()
-        self._guardar_ui({**self._ui, "spoilers": self._spoilers})
-        for dobra in self._dobras_spoiler:
-            dobra.abrir(self._spoilers)
-
-    def _dobra_spoiler(self, titulo: str, montar) -> QWidget:
-        """Dobra com a etiqueta SPOILER do lado. Perdível nunca passa por aqui."""
-        dobra = Dobra(titulo, montar)
-        dobra.botao.layout().insertWidget(1, etiqueta("SPOILER", "ink-faint"))
-        self._dobras_spoiler.append(dobra)
-        dobra.abrir(self._spoilers)
-        return dobra
 
     # -------------------------------------------------------------- progresso
     def _caixa(self, chave: str, texto_html: str, nome: str) -> CaixaMarcar:
@@ -524,19 +498,13 @@ class GuidePage(QWidget):
         for tipo, texto in dados["avisos"]:
             if tipo != "perdivel":
                 caixa.addWidget(self._aviso(tipo, texto))
-        if dados["chefes"]:
-            def montar(c: QVBoxLayout) -> None:
-                for nome, como in dados["chefes"]:
-                    c.addWidget(rotulo(f"<b>{esc(nome)}</b><br>{esc(como)}"))
-
-            caixa.addWidget(self._dobra_spoiler(f"Chefes e dicas ({len(dados['chefes'])})", montar))
         for nome, itens in dados["trechos"]:
             caixa.addWidget(rotulo(esc(nome), "CardTitle"))
             self._montar_trecho(caixa, dados, itens)
         if dados["ouro"]:
             caixa.addWidget(Dobra(f"Só pelo ouro: {len(dados['ouro'])} tesouros repetidos (não contam para troféu)",
                                   lambda c: self._montar_ouro(c, dados["ouro"])))
-        if dados["capitulo"] and not dados["id"].startswith("pro"):
+        if dados["capitulo"]:
             caixa.addWidget(rotulo(f"<b>Rank S neste capítulo:</b> {esc(srank_data.meta(dados['capitulo']))}. "
                                    "Não precisa ser agora.", "Muted"))
         posicao = rota.PARADAS.index(dados)
@@ -550,7 +518,7 @@ class GuidePage(QWidget):
     def _montar_trecho(self, caixa: QVBoxLayout, dados: dict, itens: list[tuple]) -> None:
         """Em ordem de caminho. Lista comprida de um tipo só (loja, figuras) vai em duas colunas."""
         tipos = {i[0] for i in itens if i[0] != "trofeu"}
-        if len(itens) > 6 and tipos and tipos <= {"figura", "roupa", "srank", "max", "arma"}:
+        if len(itens) > 6 and tipos and tipos <= {"figura", "roupa", "srank", "max", "arma", "pro"}:
             caixa.addWidget(Grade([self._item_da_rota(tipo, i[0], selo=True) for tipo, *i in itens]))
             return
         for tipo, iid, *texto in itens:

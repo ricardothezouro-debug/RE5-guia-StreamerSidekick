@@ -32,6 +32,6 @@ EMBLEMAS = [
     ("e26", "5-3", "Central Platform, Moving Platform", "No chão da plataforma do lado leste, a de onde descem Base Majini para frear o elevador. Olhe para cima e atire pela grade do piso ANTES de ligar o elevador, com calma."),
     ("e27", "5-3", "Construction Area, Monarch Room Entrance", "No buraco do pé do elevador, no canto sudoeste. O elevador tem de estar EM CIMA, e você atrás da torre: da frente não aparece."),
     ("e28", "6-1", "Observation Platform, Ship Deck", "No alto da primeira torre, olhe de volta para o navio: está na torre do radar, lá no fim, muito longe e escuro. Use o rifle com zoom."),
-    ("e29", "6-1", "Cargo Area C, Ship Deck", "Dentro do contêiner à esquerda do elevador de carga. Jogue uma Hand Grenade lá dentro, ou use Grenade Launcher."),
+    ("e29", "6-1", "Cargo Area C, Ship Deck", "Dentro do contêiner à esquerda do elevador de carga, que sobe quando você atira na lâmpada verde ao lado. Jogue uma Hand Grenade lá dentro, ou use Grenade Launcher."),
     ("e30", "6-1", "Small Laboratory, Ship Hold", "Depois da cena da Excella, no armário de vidro do alto, na parede norte. Atire pelo vidro."),
 ]
