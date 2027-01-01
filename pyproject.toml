@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "platina-re5"
+version = "1.0.0"
+description = "Guia de platina de Resident Evil 5 (PS4) para o Streamer Sidekick"
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.5"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

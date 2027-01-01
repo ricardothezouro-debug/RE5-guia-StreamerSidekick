@@ -1,0 +1,13 @@
+{
+  "id": "re5-ps4",
+  "name": "Resident Evil 5: Platina",
+  "description": "Guia PT-BR do PS4, capítulo por capítulo: os 30 emblemas, os 50 tesouros e as armas com foto, na ordem do caminho. Depois as 27 armas juntas, rank S, figuras, Professional e os 51 troféus.",
+  "repo": "ricardothezouro-debug/RE5-guia-StreamerSidekick",
+  "ref": "main",
+  "version": "1.0.0",
+  "src_subdir": "src",
+  "module": "platina_re5.module",
+  "accent": "#9BC53D",
+  "min_sidekick_version": "0.7.1",
+  "changelog": "Primeira versão do guia, com a rota dividida por capítulo e foto em cada coletável."
+}
